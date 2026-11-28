@@ -20,10 +20,9 @@
 
 <main>
 <section class="hero">
-<h1 class="mark">blacklabs<span>.works</span></h1>
-<div class="rule" aria-hidden="true"></div>
-<ul class="tags"><li>Future development</li><li>Solutions</li><li>Automation</li></ul>
-<p class="sub">We create apps and games, and the technology behind them.</p>
+<canvas class="tunnel" aria-hidden="true"></canvas>
+<h1 class="mark">BLACK LABS</h1>
+<p class="tagline">Future development · Solutions · Automation</p>
 <div class="cta">
 <a class="btn solid" href="#contact">Contact us</a>
 <a class="btn" href="#services">What we do</a>
@@ -108,5 +107,43 @@ Resident of Moldova Innovation Technology Park (MITP) – Certificate No. 4053, 
 <span>© 2026 BLACK LABS S.R.L. · IDNO 1010600020330 · MITP Resident No. 4053 · Chișinău, Republic of Moldova</span>
 <span><a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="/terms/">Terms</a></span>
 </div></footer>
+<script>
+{
+const cv=document.querySelector('.tunnel'),hero=cv.parentElement,ctx=cv.getContext('2d');
+let W,H,D,S,run=true;
+function resize(){D=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0);S=Math.max(W,H)*0.55}
+addEventListener('resize',resize);resize();
+const small=innerWidth<700,RINGS=small?90:120,SPOKES=small?56:72,ZMAX=16,ZMIN=0.25;
+const rings=[];for(let i=0;i<RINGS;i++)rings.push({z:ZMIN+(ZMAX-ZMIN)*i/RINGS,ph:i%2?0.5:0});
+const pts=[];for(let k=0;k<SPOKES;k++){const a=k/SPOKES*Math.PI*2,c=Math.cos(a),s=Math.sin(a),n=4.2,r=1/Math.pow(Math.pow(Math.abs(c),n)+Math.pow(Math.abs(s),n),1/n);pts.push([c*r,s*r,a])}
+let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now();
+function draw(now){
+  const dt=Math.min(0.05,Math.max(0,(now-last)/1000));last=now;const t=now/1000;
+  mx+=(tx-mx)*0.04;my+=(ty-my)*0.04;
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  const vx=W/2+mx*W*0.03,vy=H/2+my*H*0.03,speed=1.15+0.25*Math.sin(t*0.35),rot=t*0.06;
+  rings.sort((a,b)=>b.z-a.z);
+  for(const R of rings){
+    if(!still){R.z-=speed*dt;if(R.z<ZMIN)R.z+=ZMAX-ZMIN}
+    const z=R.z,sc=S/z,fade=Math.min(1,(ZMAX-z)/3)*Math.min(1,(z-ZMIN)/0.35),near=1-z/ZMAX;
+    const size=Math.max(1,(0.8+11/z)*(S/700)),tw=rot+R.ph*(Math.PI*2/SPOKES)+z*0.035,cs=Math.cos(tw),sn=Math.sin(tw),g=Math.round(120+135*near);
+    ctx.fillStyle=`rgba(${g},${g},${g},${(0.15+0.85*near)*fade})`;
+    for(const p of pts){
+      const x=vx+(p[0]*cs-p[1]*sn)*sc,y=vy+(p[0]*sn+p[1]*cs)*sc*1.25;
+      if(x<-20||x>W+20||y<-20||y>H+20)continue;
+      if(size<2.2)ctx.fillRect(x-size/2,y-size/2,size,size);
+      else{ctx.beginPath();ctx.ellipse(x,y,size*0.62,size*0.5,p[2]+tw,0,Math.PI*2);ctx.fill()}
+    }
+  }
+  const core=ctx.createRadialGradient(vx,vy,0,vx,vy,S*0.18);core.addColorStop(0,'rgba(0,0,0,0.95)');core.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=core;ctx.beginPath();ctx.arc(vx,vy,S*0.18,0,Math.PI*2);ctx.fill();
+  if(run&&!still)requestAnimationFrame(draw);
+}
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;last=performance.now();requestAnimationFrame(draw)}run=v}).observe(hero);
+requestAnimationFrame(draw);
+}
+</script>
 </body>
 </html>
