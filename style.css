@@ -8,8 +8,9 @@ a:hover{color:var(--dim)}
 
 /* home */
 .home{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:26px 28px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
-.top a{color:var(--dim);text-decoration:none}
+.top{position:absolute;top:0;left:0;right:0;z-index:3;background:linear-gradient(#000 0%,#000 55%,rgba(0,0,0,0) 100%);padding-bottom:46px!important;display:flex;justify-content:space-between;align-items:center;padding:26px 28px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.top a{color:#d6d6d6;text-decoration:none}
+.top>span{color:#fff}
 .top a:hover{color:var(--fg)}
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px 56px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 28% at 50% 50%,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,0) 100%);pointer-events:none}

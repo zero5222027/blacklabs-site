@@ -123,13 +123,13 @@ function draw(now){
   const dt=Math.min(0.05,Math.max(0,(now-last)/1000));last=now;const t=now/1000;
   mx+=(tx-mx)*0.04;my+=(ty-my)*0.04;
   ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
-  const vx=W/2+mx*W*0.03,vy=H/2+my*H*0.03,speed=1.15+0.25*Math.sin(t*0.35),rot=t*0.06;
+  const vx=W/2+mx*W*0.03,vy=H/2+my*H*0.03,speed=0.42+0.08*Math.sin(t*0.3),rot=t*0.025;
   rings.sort((a,b)=>b.z-a.z);
   for(const R of rings){
     if(!still){R.z-=speed*dt;if(R.z<ZMIN)R.z+=ZMAX-ZMIN}
     const z=R.z,sc=S/z,fade=Math.min(1,(ZMAX-z)/3)*Math.min(1,(z-ZMIN)/0.35),near=1-z/ZMAX;
-    const size=Math.max(1,(0.8+11/z)*(S/700)),tw=rot+R.ph*(Math.PI*2/SPOKES)+z*0.035,cs=Math.cos(tw),sn=Math.sin(tw),g=Math.round(120+135*near);
-    ctx.fillStyle=`rgba(${g},${g},${g},${(0.15+0.85*near)*fade})`;
+    const size=Math.min(4.2,Math.max(1,(0.7+7/z)*(S/700))),tw=rot+R.ph*(Math.PI*2/SPOKES)+z*0.035,cs=Math.cos(tw),sn=Math.sin(tw),g=Math.round(120+135*near);
+    ctx.fillStyle=`rgba(${g},${g},${g},${(0.12+0.5*near)*fade})`;
     for(const p of pts){
       const x=vx+(p[0]*cs-p[1]*sn)*sc,y=vy+(p[0]*sn+p[1]*cs)*sc*1.25;
       if(x<-20||x>W+20||y<-20||y>H+20)continue;
