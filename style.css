@@ -8,7 +8,7 @@ a:hover{color:var(--dim)}
 
 /* home */
 .home{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.top{position:absolute;top:0;left:0;right:0;z-index:3;background:linear-gradient(rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 100%);padding-bottom:46px!important;text-shadow:0 0 12px #000,0 0 24px #000;display:flex;justify-content:space-between;align-items:center;padding:26px 28px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.top{position:absolute;top:0;left:0;right:0;z-index:3;background:none;text-shadow:0 0 12px #000,0 0 24px #000;display:flex;justify-content:space-between;align-items:center;padding:26px 28px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
 .top a{color:#d6d6d6;text-decoration:none}
 .top>span{color:#fff}
 .top a:hover{color:var(--fg)}

@@ -7,7 +7,7 @@
 <meta name="description" content="Black Labs S.R.L. is a software company. We build subscription platforms for the App Store and Google Play, interactive entertainment, and the cloud and automation behind them.">
 <link rel="canonical" href="https://blacklabs.works/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"BLACK LABS S.R.L.","alternateName":"Black Labs","url":"https://blacklabs.works","email":"contact@blacklabs.works","telephone":"+37368676251"}
 </script>
@@ -119,7 +119,7 @@ function draw(now){
     const size=Math.min(4.2,Math.max(1,(0.7+7/z)*(S/700))),tw=rot+R.ph*(Math.PI*2/SPOKES)+z*0.035,cs=Math.cos(tw),sn=Math.sin(tw),g=Math.round(120+135*near);
     ctx.fillStyle=`rgba(${g},${g},${g},${(0.12+0.5*near)*fade})`;
     for(const p of pts){
-      const x=vx+(p[0]*cs-p[1]*sn)*sc,y=vy+(p[0]*sn+p[1]*cs)*sc*1.25;
+      const x=vx+(p[0]*cs-p[1]*sn)*sc,y=vy+(p[0]*sn+p[1]*cs)*sc*1.45;
       if(x<-20||x>W+20||y<-20||y>H+20)continue;
       if(size<2.2)ctx.fillRect(x-size/2,y-size/2,size,size);
       else{ctx.beginPath();ctx.ellipse(x,y,size*0.62,size*0.5,p[2]+tw,0,Math.PI*2);ctx.fill()}
